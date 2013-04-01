@@ -1,7 +1,7 @@
-#WebVirtMgr Wiki
+WebVirtMgr is a libvirt-based Web interface for managing virtual machines. It allows you to create and configure new domains, and adjust a domain's resource allocation. A VNC viewer presents a full graphical console to the guest domain. KVM is currently the only hypervisor supported.
 
-***
+### Wiki Pages
 
-<a href="https://github.com/retspen/webvirtmgr/wiki/Install">Install</a>
+- [[Install WebVirtMgr|Install]]
 
-<a href="https://github.com/retspen/webvirtmgr/wiki/noVNC">noNVC</a>
+- [[noVNC|noVNC]]

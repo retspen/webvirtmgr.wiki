@@ -1,3 +1,5 @@
+## 1. Install packages
+
 ### Fedora 17 and above
 
 Run:
@@ -21,7 +23,7 @@ Run:
     $ sudo ln -s /var/run/apache2 /etc/apache2/run
     $ sudo pip install Django==1.5.4
 
-## 3. Setup
+## 2. Setup
 
 Run: 
     
@@ -43,7 +45,7 @@ Add pre-installed flavors:
     
     $ ./manage.py loaddata conf/flavor.json
 
-## 4. Setup Apache
+## 3. Setup Apache
 
 Copy the folder and change owner (Ubuntu: "www-data.", Fedora, Redhat, CentOS: "apache."):
 
@@ -79,7 +81,7 @@ Reload apache (Ubuntu: "apache2", Fedora, Redhat, CentOS: "httpd"):
 
     $ sudo service httpd reload
 
-## 5. Setup Websoket proxy (noVNC)
+## 4. Setup Websoket proxy (noVNC)
 
 ### CentOS, RedHat, Fedora
 
@@ -99,7 +101,7 @@ Run:
     $ sudo service webvirtmgr-novnc start
     $ sudo update-rc.d webvirtmgr-novnc defaults
 
-## 6. Gunicorn and Supervisor (Only for geeks)
+## 5. Gunicorn and Supervisor (Only for geeks)
 
 Install gunicorn:
 
@@ -124,14 +126,14 @@ Supervisor settings for webvirtmgr (/etc/supervisor.conf):
     
 And then install and setup nginx for static files.
 
-## 7. Update
+## 6. Update
 
 ### Read this README.md check settings (maybe something has changed) and then:
 
     $ cd /path to/webvirtmgr
     $ git pull
 
-## 8. Debug
+## 7. Debug
 
 If have error or not run panel (only for DEBUG or DEVELOP):
 

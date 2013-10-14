@@ -35,7 +35,7 @@ Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/auth
     $ sudo chmod 0600 /home/webvirtmgr/.ssh/authorized_keys
     $ sudo chown -R webvirtmgr. /home/webvirtmgr/.ssh
 
-### Setup permissions for manage libvirt user <code>webvirtmgr</code>:
+### Setup permissions for manage libvirt:
 
 **Ubuntu:**
 

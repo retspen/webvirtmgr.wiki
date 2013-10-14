@@ -3,7 +3,7 @@
 Create .ssh directory for user Apache:
 
     $ sudo mkdir /var/www/.ssh
-    $ sudo chomod 700 /var/www/.ssh
+    $ sudo chmod 700 /var/www/.ssh
     $ sudo vi /var/www/.ssh/config
 
 File <code>/var/www/.ssh/config</code> must contains:

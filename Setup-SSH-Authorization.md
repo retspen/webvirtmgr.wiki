@@ -35,7 +35,7 @@ Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/auth
     $ sudo chmod 0600 /home/webvirtmgr/.ssh/authorized_keys
     $ sudo chown -R webvirtmgr. /home/webvirtmgr/.ssh
 
-Setup permissions for manage libvirt user <code>webvirtmgr</code>:
+### Setup permissions for manage libvirt user <code>webvirtmgr</code>:
 
 **Ubuntu:**
 
@@ -43,7 +43,7 @@ Setup permissions for manage libvirt user <code>webvirtmgr</code>:
 
 **Fedora, CentOS:**
 
-Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permission for user "webvirtmgr"):
+Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permission for user <code>webvirtmgr</code>):
 
     [Remote libvirt SSH access]
     Identity=unix-user:webvirtmgr

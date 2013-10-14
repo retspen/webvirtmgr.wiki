@@ -39,7 +39,7 @@ Setup permissions for manage libvirt user <code>webvirtmgr</code>:
 
 **Ubuntu:**
 
-   $ sudo adduser webvirtmgr libvirtd
+    $ sudo adduser webvirtmgr libvirtd
 
 **Fedora, CentOS:**
 

@@ -1,4 +1,4 @@
-### Create SSH public key (Where installed WebVirtMgr)
+### Create SSH privat key (Where installed WebVirtMgr)
 
 Create .ssh directory for user Apache:
 
@@ -18,5 +18,19 @@ Create SSH public key in folder <code>/var/www/.ssh/id_rsa</code>:
 
 Change owner and permissions to folder <code>/var/www/.ssh</code> (Ubuntu: "www-data."; Fedora,CentOS: "apache."):
 
-    $ sudo chmod -R 0600 /var/www/.ssh/*
+    $ sudo chmod -R 0600 /var/www/.ssh/config
     $ sudo chown -R apache. /var/www/.ssh
+
+### Setup SSH public key (Host Sever)
+
+Create user for manager libvirt:
+
+    $ sudo adduser webvirtmgr
+
+Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/authorized_keys</code> user <code>webvirtmgr</code>:
+    
+    $ sudo mkdir /home/webvirmgr/.ssh
+    $ sudo chmod 700 /home/webvirmgr/.ssh
+    $ sudo cp /var/www/.ssh/id_rsa.pub /home/webvirtmgr/.ssh/authorized_keys
+    $ sudo chmod 0600 /home/webvirtmgr/.ssh/authorized_keys
+    $ sudo chown -R webvirtmgr. /home/webvirtmgr/.ssh

@@ -29,6 +29,7 @@ Create user for manager libvirt:
 
 Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/authorized_keys</code> user <code>webvirtmgr</code>:
     
+    $ mkdir /home/webvirtmgr/.ssh
     $ sudo mkdir /home/webvirtmgr/.ssh
     $ sudo chmod 700 /home/webvirtmgr/.ssh
     $ sudo cp /var/www/.ssh/id_rsa.pub /home/webvirtmgr/.ssh/authorized_keys

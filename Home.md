@@ -9,3 +9,5 @@ WebVirtMgr is a libvirt-based Web interface for managing virtual machines. It al
 - [[Setup SSH authorization]]
 
 - [[noVNC|noVNC]]
+
+- [[Screenshots|Screenshots]]

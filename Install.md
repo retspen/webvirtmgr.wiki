@@ -4,30 +4,30 @@
 
 Run:
 
-    $ su -c 'yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify'
-    $ su -c 'python-pip install Django==1.5.4'
+    $ sudo yum -y install git python-pip python-virtinst httpd mod_wsgi python-websockify
+    $ sudo python-pip install Django==1.5.5
 
 ### CentOS 6.2, RedHat 6.2 and above
 
 Run:
 
-    $ su -c 'yum -y install http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm'
-    $ su -c 'yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify'
-    $ su -c 'python-pip install Django==1.5.4'
+    $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
+    $ sudo yum -y install git python-pip python-virtinst httpd mod_wsgi python-websockify
+    $ sudo python-pip install Django==1.5.5
 
-### Ubuntu 12.04 and above
+### Debian 7, Ubuntu 12.04 and above
 
 Run:
 
-    $ sudo apt-get install git python-pip python-libvirt python-libxml2 apache2 libapache2-mod-wsgi novnc
+    $ sudo apt-get install git python-pip virtinst apache2 libapache2-mod-wsgi novnc
     $ sudo ln -s /var/run/apache2 /etc/apache2/run
-    $ sudo pip install Django==1.5.4
+    $ sudo pip install Django==1.5.5
 
 ## 2. Setup
 
 Run: 
     
-    $ git clone git://github.com/retspen/webvirtmgr.git -b nestene
+    $ git clone git://github.com/retspen/webvirtmgr.git -b anna
     $ cd webvirtmgr
     $ ./manage.py syncdb
     
@@ -43,13 +43,13 @@ Enter the user information:
 
 ## 3. Setup Apache
 
-Copy the folder and change owner (Ubuntu: "www-data.", Fedora, Redhat, CentOS: "apache."):
+Copy the folder and change owner (Debian, Ubuntu: "www-data.", Fedora, Redhat, CentOS: "apache."):
 
     $ cd ..
     $ sudo cp -r webvirtmgr /var/www/
     $ sudo chown -R apache. /var/www/webvirtmgr
 
-Add file webvirtmgr.conf in conf.d directory (Ubuntu: "/etc/apache2/conf.d" or RedHat,Fedora,CentOS: "/etc/httpd/conf.d"):
+Add file webvirtmgr.conf in conf.d directory (Debian, Ubuntu: "/etc/apache2/conf.d" or RedHat,Fedora,CentOS: "/etc/httpd/conf.d"):
 
 Fedora, Redhat, CentOS:
 
@@ -76,7 +76,7 @@ Fedora, Redhat, CentOS:
         ErrorLog logs/webvirtmgr-error_log
     </VirtualHost>
 
-Ubuntu:
+Debian, Ubuntu:
 
     WSGISocketPrefix run/wsgi
     <VirtualHost *:80>
@@ -102,7 +102,7 @@ Ubuntu:
     </VirtualHost>
 
 
-Reload apache (Ubuntu: "apache2", Fedora, Redhat, CentOS: "httpd"):
+Reload apache (Debian, Ubuntu: "apache2", Fedora, Redhat, CentOS: "httpd"):
 
     $ sudo service httpd reload
 
@@ -116,12 +116,13 @@ Run:
     $ sudo service webvirtmgr-novnc start
     $ sudo chkconfig webvirtmgr-novnc on
 
-### Ubuntu
+### Debian, Ubuntu
 
 Run: 
 
     $ sudo service novnc stop
     $ sudo update-rc.d -f novnc remove
+    $ sudo rm /etc/init.d/novnc
     $ sudo cp /var/www/webvirtmgr/conf/initd/webvirtmgr-novnc-ubuntu /etc/init.d/webvirtmgr-novnc
     $ sudo service webvirtmgr-novnc start
     $ sudo update-rc.d webvirtmgr-novnc defaults
@@ -150,22 +151,3 @@ Supervisor settings for webvirtmgr (/etc/supervisor.conf):
     redirect_stderr=true
     
 And then install and setup nginx for static files.
-
-## 6. Update
-
-### Read this README.md check settings (maybe something has changed) and then:
-
-    $ cd /path to/webvirtmgr
-    $ git pull
-
-## 7. Debug
-
-If have error or not run panel (only for DEBUG or DEVELOP):
-
-    $ ./manage.py runserver 0:8000
-
-Enter in your browser:
-
-    http://x.x.x.x:8000 (x.x.x.x - your server IP address )
-
-Support: <a href="https://github.com/retspen/webvirtmgr/issues">GitHub Issues</a>

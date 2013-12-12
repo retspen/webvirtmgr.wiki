@@ -151,3 +151,20 @@ Supervisor settings for webvirtmgr (/etc/supervisor.conf):
     redirect_stderr=true
     
 And then install and setup nginx for static files.
+
+## 6. Update
+
+### Read this README.md check settings (maybe something has changed) and then:
+
+    $ cd /path to/webvirtmgr
+    $ git pull
+
+## 7. Debug
+
+If have error or not run panel (only for DEBUG or DEVELOP):
+
+    $ ./manage.py runserver 0:8000
+
+Enter in your browser:
+
+    http://x.x.x.x:8000 (x.x.x.x - your server IP address )

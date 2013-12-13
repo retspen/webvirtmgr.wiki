@@ -2,6 +2,8 @@ WebVirtMgr is a libvirt-based Web interface for managing virtual machines. It al
 
 ### Wiki Pages
 
+- [[Upgrade from v3|Upgrade from v3]]
+
 - [[Install WebVirtMgr panel|Install WebVirtMgr]]
 
 - [[Setup Host Server|Setup Host Server]]

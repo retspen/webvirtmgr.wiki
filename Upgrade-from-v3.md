@@ -4,7 +4,7 @@ Fedora, CentOS, RedHat:
 
     $ sudo service httpd stop
 
-Fedora, CentOS, RedHat:
+or Ubuntu, Debian:
 
     $ sudo service apache stop
 
@@ -40,6 +40,6 @@ Fedora, CentOS, RedHat:
 
     $ sudo service httpd start
 
-Fedora, CentOS, RedHat:
+or Ubuntu, Debian:
 
     $ sudo service apache start

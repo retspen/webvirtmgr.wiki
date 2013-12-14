@@ -34,6 +34,10 @@ or Ubuntu, Debian:
     $ git checkout anna
     $ ./manage.py syncdb 
 
+### Reload noVNC service
+
+    $ sudo service webvirtmgr-novnc restart
+
 ### Start apache service
 
 Fedora, CentOS, RedHat:

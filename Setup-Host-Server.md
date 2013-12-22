@@ -33,6 +33,11 @@ $ sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 16509 -j ACC
 <pre>
 $ sudo ufw allow 16509
 </pre>
+..and check `/etc/default/libvirt-bin` it should have -l "listen mode"
+<pre>
+# options passed to libvirtd, add "-l" to listen on tcp
+libvirtd_opts="-d -l"
+</pre>
 <h3>Verify settings</h3>
 <p>Before you add the ip address of your server in the control center perform the following test</p>
 <pre>

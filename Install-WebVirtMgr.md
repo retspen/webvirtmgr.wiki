@@ -1,10 +1,17 @@
 ## 1. Installation
 
-### Fedora 17 and above
+### Fedora 17+ and 19-
 
 Run:
 
     $ sudo yum -y install git python-pip python-virtinst httpd mod_wsgi python-websockify
+    $ sudo python-pip install Django==1.5.5
+
+### Fedora 19+
+
+Run:
+
+    $ sudo yum -y install git python-pip virt-manager httpd mod_wsgi python-websockify
     $ sudo python-pip install Django==1.5.5
 
 ### CentOS 6.2, RedHat 6.2 and above

@@ -1,6 +1,6 @@
 ## 1. Installation
 
-### Fedora 17+ and 19-
+### Fedora 17+ and 18
 
 Run:
 
@@ -50,11 +50,11 @@ Enter the user information:
 
 ## 3. Setup Apache
 
-Copy the folder and change owner (Debian, Ubuntu: "www-data.", Fedora, Redhat, CentOS: "apache."):
+Copy the folder and change owner (Debian, Ubuntu: "www-data", Fedora, Redhat, CentOS: "apache"):
 
     $ cd ..
     $ sudo cp -r webvirtmgr /var/www/
-    $ sudo chown -R apache. /var/www/webvirtmgr
+    $ sudo chown -R apache:apache /var/www/webvirtmgr
 
 Add file webvirtmgr.conf in conf.d directory (Debian, Ubuntu: "/etc/apache2/conf.d" or RedHat,Fedora,CentOS: "/etc/httpd/conf.d"):
 

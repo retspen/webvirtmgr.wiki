@@ -1,5 +1,10 @@
 ### Create SSH privat key (Where installed WebVirtMgr)
 
+Find directory user Apache (Ubuntu,Debian: "www-data", Fedora,CentOS: "apache"):
+
+    $ sudo cat /etc/passwd | grep apache | tr ":" " " | awk '{print $6}'
+    /var/www
+
 Create .ssh directory for user Apache:
 
     $ sudo mkdir /var/www/.ssh

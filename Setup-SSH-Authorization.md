@@ -19,7 +19,7 @@ Create SSH public key in folder <code>/var/www/.ssh/id_rsa</code>:
 Change owner and permissions to folder <code>/var/www/.ssh</code> (Ubuntu: "www-data."; Fedora,CentOS: "apache."):
 
     $ sudo chmod -R 0600 /var/www/.ssh/config
-    $ sudo chown -R apache. /var/www/.ssh
+    $ sudo chown -R apache:apache /var/www/.ssh
 
 ### Setup SSH public key (Host Sever)
 
@@ -33,7 +33,7 @@ Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/auth
     $ sudo chmod 700 /home/webvirtmgr/.ssh
     $ sudo cp /var/www/.ssh/id_rsa.pub /home/webvirtmgr/.ssh/authorized_keys
     $ sudo chmod 0600 /home/webvirtmgr/.ssh/authorized_keys
-    $ sudo chown -R webvirtmgr. /home/webvirtmgr/.ssh
+    $ sudo chown -R webvirtmgr:webvirtmgr /home/webvirtmgr/.ssh
 
 **Setup permissions for manage libvirt**
 

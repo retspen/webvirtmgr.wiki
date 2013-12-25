@@ -1,17 +1,10 @@
 ## 1. Installation
 
-### Fedora 17+ and 18
+### Fedora 17
 
 Run:
 
-    $ sudo yum -y install git python-pip python-virtinst httpd mod_wsgi python-websockify
-    $ sudo python-pip install Django==1.5.5
-
-### Fedora 19+
-
-Run:
-
-    $ sudo yum -y install git python-pip virt-manager httpd mod_wsgi python-websockify
+    $ sudo yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify
     $ sudo python-pip install Django==1.5.5
 
 ### CentOS 6.2, RedHat 6.2 and above
@@ -19,14 +12,14 @@ Run:
 Run:
 
     $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
-    $ sudo yum -y install git python-pip python-virtinst httpd mod_wsgi python-websockify
+    $ sudo yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify
     $ sudo python-pip install Django==1.5.5
 
 ### Debian 7, Ubuntu 12.04 and above
 
 Run:
 
-    $ sudo apt-get install git python-pip virtinst apache2 libapache2-mod-wsgi novnc
+    $ sudo apt-get install git python-pip python-libvirt python-libxml2 apache2 libapache2-mod-wsgi novnc
     $ sudo ln -s /var/run/apache2 /etc/apache2/run
     $ sudo pip install Django==1.5.5
 
@@ -34,7 +27,7 @@ Run:
 
 Run: 
     
-    $ git clone git://github.com/retspen/webvirtmgr.git -b anna
+    $ git clone git://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
     $ ./manage.py syncdb
     

@@ -8,6 +8,8 @@ WebVirtMgr is a libvirt-based Web interface for managing virtual machines. It al
 
 - [[Setup Host Server|Setup Host Server]]
 
+- [[Setup TCP authorization]]
+
 - [[Setup SSH authorization]]
 
 - [[noVNC|noVNC]]

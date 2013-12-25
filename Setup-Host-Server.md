@@ -15,3 +15,6 @@ $ sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 16509 -j ACC
 <h4>Ubuntu</h4>
 <pre>
 $ sudo ufw allow 16509
+</pre>
+<h3>Setup authorization</h3>
+[[Setup TCP authorization]] OR [[Setup SSH authorization]]

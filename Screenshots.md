@@ -5,7 +5,7 @@
 ![Overview](https://www.webvirtmgr.net/media/img/screenshots/Overview.jpg)
 
 ### Create Instance
-![Create Instance](https://www.webvirtmgr.net/media/img/screenshots/newvm.png)
+![Create Instance](https://www.webvirtmgr.net/media/img/screenshots/Create.jpg)
 
 ### Storages
 ![Storage Pool](https://www.webvirtmgr.net/media/img/screenshots/Storage.jpg)
@@ -20,7 +20,7 @@
 ![Network Pool](https://www.webvirtmgr.net/media/img/screenshots/NetworkPool.jpg)
 
 ### Snapshots
-![Snapshots](https://www.webvirtmgr.net/media/img/screenshots/snapshot.png)
+![Snapshots](https://www.webvirtmgr.net/media/img/screenshots/Snapshot.jpg)
 
 ### Instance
 ![Instance](https://www.webvirtmgr.net/media/img/screenshots/Instance.jpg)

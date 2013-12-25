@@ -13,3 +13,30 @@ fred@webvirtmgr.net: userPassword
 <pre>
 $ sudo saslpasswd2 -a libvirt -d fred
 </pre>
+<h3>Verify settings</h3>
+<p>Before you add the ip address of your server in the control center perform the following test</p>
+<pre>
+$ virsh -c qemu+tcp://<strong>IP_address</strong>/system nodeinfo
+Please enter your authentication name: fred
+Please enter your password: xxxxxx
+CPU model:           x86_64
+CPU(s):              2
+CPU frequency:       2611 MHz
+CPU socket(s):       1
+Core(s) per socket:  2
+Thread(s) per core:  1
+NUMA cell(s):        1
+Memory size:         2019260 kB
+</pre>
+<p>If you have same error:</p>
+<pre>
+$ virsh -c qemu+tcp://<strong>IP_address</strong>/system nodeinfo
+Please enter your authentication name: fred
+Please enter your password:
+error: authentication failed: authentication failed
+error: failed to connect to the hypervisor
+</pre>
+<p>Try input login with domain <code>sasldblistusers2 -f /etc/libvirt/passwd.db</code></p>
+<pre>
+fred@webvirtmgr.net
+</pre>

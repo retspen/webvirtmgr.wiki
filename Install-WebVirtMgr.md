@@ -46,7 +46,7 @@ Enter the user information:
 Copy the folder and change owner (Debian, Ubuntu: "www-data", Fedora, Redhat, CentOS: "apache"):
 
     $ cd ..
-    $ sudo cp -r webvirtmgr /var/www/
+    $ sudo mv webvirtmgr /var/www/
     $ sudo chown -R apache:apache /var/www/webvirtmgr
 
 Add file webvirtmgr.conf in conf.d directory (Debian, Ubuntu: "/etc/apache2/conf.d" or RedHat,Fedora,CentOS: "/etc/httpd/conf.d"):

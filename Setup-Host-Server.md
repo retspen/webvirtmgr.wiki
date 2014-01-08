@@ -4,7 +4,7 @@
 <p>Debian 7, Ubuntu 12.04 and above</p>
 <h3>Setup libvirt and KVM</h3>
 <pre>
-$ wget -O - https://raw.github.com/retspen/webvirtmgr/anna/conf/libvirt-bootstrap.sh | sudo sh
+$ curl http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>
 <h3>Configuring the firewall</h3>
 <h4>ContOS, Fedora, RedHat</h4>

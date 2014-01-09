@@ -6,6 +6,10 @@
 <pre>
 $ curl http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>
+or if not have <code>curl</code>
+<pre>
+$ wget -O - http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
+</pre>
 <h3>Configuring the firewall</h3>
 <h4>ContOS, Fedora, RedHat</h4>
 <p>Open access to ports libvirt</p>

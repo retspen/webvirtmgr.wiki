@@ -11,7 +11,7 @@ or if not have <code>curl</code>
 $ wget -O - http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>
 <h3>Configuring the firewall</h3>
-<h4>ContOS, Fedora, RedHat</h4>
+<h4>CentOS, Fedora, RedHat</h4>
 <p>Open access to ports libvirt</p>
 <pre>
 $ sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 16509 -j ACCEPT

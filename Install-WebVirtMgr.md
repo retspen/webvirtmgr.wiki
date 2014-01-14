@@ -158,6 +158,7 @@ And then install and setup nginx for static files.
 
     $ cd /path to/webvirtmgr
     $ git pull
+    $ sudo service httpd restart #or apache2 if use Ubuntu, Debian 
 
 ## 7. Debug
 

@@ -4,24 +4,20 @@
 
 Run:
 
-    $ sudo yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify
-    $ sudo python-pip install Django==1.5.5
+    $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor
 
 ### CentOS 6.2, RedHat 6.2 and above
 
 Run:
 
     $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
-    $ sudo yum -y install git python-pip libvirt-python libxml2-python httpd mod_wsgi python-websockify
-    $ sudo python-pip install Django==1.5.5
+    $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor
 
 ### Debian 7, Ubuntu 12.04 and above
 
 Run:
 
-    $ sudo apt-get install git python-pip python-libvirt python-libxml2 apache2 libapache2-mod-wsgi novnc
-    $ sudo ln -s /var/run/apache2 /etc/apache2/run
-    $ sudo pip install Django==1.5.5
+    $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor
 
 ## 2. Setup
 
@@ -29,6 +25,7 @@ Run:
     
     $ git clone git://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
+    $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS)
     $ ./manage.py syncdb
     
 Enter the user information:
@@ -41,70 +38,32 @@ Enter the user information:
     Password (again): xxxxxx (Put: confirm password)
     Superuser created successfully.
 
-## 3. Setup Apache
-
-Copy the folder and change owner (Debian, Ubuntu: "www-data", Fedora, Redhat, CentOS: "apache"):
+## 3. Setup Nginx
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/
-    $ sudo chown -R apache:apache /var/www/webvirtmgr
+    $ sudo chown -R root:root /var/www/webvirtmgr
 
-Add file webvirtmgr.conf in conf.d directory (Debian, Ubuntu: "/etc/apache2/conf.d" or RedHat,Fedora,CentOS: "/etc/httpd/conf.d"):
+Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 
-Fedora, Redhat, CentOS:
+    server {
+        listen 80;
 
-    WSGISocketPrefix run/wsgi
-    <VirtualHost *:80>
-        ServerAdmin webmaster@dummy-host.example.com
-        ServerName dummy-host.example.com
+        server_name domain.test;
+        #access_log /var/log/nginx/webvirtmgr_access_log;
 
-        WSGIDaemonProcess webvirtmgr display-name=%{GROUP} python-path=/var/www/webvirtmgr
-        WSGIProcessGroup webvirtmgr
-        WSGIScriptAlias / /var/www/webvirtmgr/webvirtmgr/wsgi.py
+        location / {
+            proxy_pass http://127.0.0.1:8000;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-for $proxy_add_x_forwarded_for;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto $remote_addr;
+        }
+    }
 
-        Alias /static /var/www/webvirtmgr/static/
-        Alias /media /var/www/webvirtmgr/media/
+Reload nginx service:
 
-        <Directory /var/www/webvirtmgr/webvirtmgr>
-            <Files wsgi.py>
-                Order deny,allow
-                Allow from all
-            </Files>
-        </Directory>
-
-        CustomLog logs/webvirtmgr-access_log common
-        ErrorLog logs/webvirtmgr-error_log
-    </VirtualHost>
-
-Debian, Ubuntu:
-
-    WSGISocketPrefix run/wsgi
-    <VirtualHost *:80>
-        ServerAdmin webmaster@dummy-host.example.com
-        ServerName dummy-host.example.com
-
-        WSGIDaemonProcess webvirtmgr display-name=%{GROUP} python-path=/var/www/webvirtmgr
-        WSGIProcessGroup webvirtmgr
-        WSGIScriptAlias / /var/www/webvirtmgr/webvirtmgr/wsgi.py
-
-        Alias /static /var/www/webvirtmgr/static/
-        Alias /media /var/www/webvirtmgr/media/
-
-        <Directory /var/www/webvirtmgr/webvirtmgr>
-            <Files wsgi.py>
-                Order deny,allow
-                Allow from all
-            </Files>
-        </Directory>
-
-        CustomLog ${APACHE_LOG_DIR}/webvirtmgr-access_log common
-        ErrorLog ${APACHE_LOG_DIR}/webvirtmgr-error_log
-    </VirtualHost>
-
-
-Reload apache (Debian, Ubuntu: "apache2", Fedora, Redhat, CentOS: "httpd"):
-
-    $ sudo service httpd reload
+    $ sudo service nginx reload
 
 ## 4. Setup Websoket proxy (noVNC)
 
@@ -127,40 +86,25 @@ Run:
     $ sudo service webvirtmgr-novnc start
     $ sudo update-rc.d webvirtmgr-novnc defaults
 
-## 5. Gunicorn and Supervisor (Only for geeks)
-
-Install gunicorn:
-
-    $ sudo pip install gunicorn
-
-Add line <code>'gunicorn',</code> in file settings.py:
-
-    INSTALLED_APPS = (
-    ...
-    'gunicorn',
-    )
-
-Supervisor settings for webvirtmgr (/etc/supervisor.conf):
+Add some lines in /etc/supervisor.conf:
 
     [program:webvirtmgr]
-    command=/var/www/webvirtmgr/venv/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py
+    command=/usr/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py
     directory=/var/www/webvirtmgr
     autostart=true
     autorestart=true
     stdout_logfile=/var/log/supervisor/webvirtmgr.log
     redirect_stderr=true
     
-And then install and setup nginx for static files.
-
-## 6. Update
+## 5. Update
 
 ### Read this README.md check settings (maybe something has changed) and then:
 
-    $ cd /path to/webvirtmgr
-    $ git pull
-    $ sudo service httpd restart #or apache2 if use Ubuntu, Debian 
+    $ cd /var/www/webvirtmgr
+    $ sudo git pull
+    $ sudo service supervisor restart
 
-## 7. Debug
+## 6. Debug
 
 If have error or not run panel (only for DEBUG or DEVELOP):
 

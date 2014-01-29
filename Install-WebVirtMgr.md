@@ -98,7 +98,7 @@ Add this lines in file <code>/etc/supervisor.conf</code>:
     
 ## 5. Update
 
-### Read this README.md check settings (maybe something has changed) and then:
+### Read README.md check settings (maybe something has changed) and then:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
@@ -106,7 +106,7 @@ Add this lines in file <code>/etc/supervisor.conf</code>:
 
 ## 6. Debug
 
-If have error or not run panel (only for DEBUG or DEVELOP):
+If you have error or not run panel (only for DEBUG or DEVELOP):
 
     $ ./manage.py runserver 0:8000
 

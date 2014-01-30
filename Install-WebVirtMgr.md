@@ -95,6 +95,9 @@ Add this lines in file <code>/etc/supervisor.conf</code>:
     autorestart=true
     stdout_logfile=/var/log/supervisor/webvirtmgr.log
     redirect_stderr=true
+    user=www-data
+
+
     
 ## 5. Update
 

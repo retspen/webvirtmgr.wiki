@@ -42,7 +42,14 @@ Enter the user information:
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/
+
+### CentOS, RedHat, Fedora
+
     $ sudo chown -R root:root /var/www/webvirtmgr
+
+### Debian 7, Ubuntu 12.04 and above
+
+    $ sudo chown -R www-data:www-data /var/www/webvirtmgr
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 

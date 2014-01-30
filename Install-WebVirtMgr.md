@@ -17,7 +17,7 @@ Run:
 
 Run:
 
-    $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor
+    $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx
 
 ## 2. Setup
 

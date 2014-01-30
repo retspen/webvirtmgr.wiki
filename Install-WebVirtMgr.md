@@ -93,7 +93,7 @@ Run:
     $ sudo service webvirtmgr-novnc start
     $ sudo update-rc.d webvirtmgr-novnc defaults
 
-Add this lines in file <code>/etc/supervisor.conf</code>:
+Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     [program:webvirtmgr]
     command=/usr/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py

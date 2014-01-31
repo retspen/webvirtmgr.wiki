@@ -1,5 +1,5 @@
 ### Dashboard
-![Dashboard](https://www.webvirtmgr.net/media/img/screenshots/dashboard.png)
+![Dashboard](http://i58.tinypic.com/2nbx3ea.jpg)
 
 ### Overview
 ![Overview](http://i58.tinypic.com/ighpad.jpg)

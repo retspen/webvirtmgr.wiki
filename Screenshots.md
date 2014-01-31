@@ -5,7 +5,7 @@
 ![Overview](https://www.webvirtmgr.net/media/img/screenshots/Overview.jpg)
 
 ### Create Instance
-![Create Instance](https://www.webvirtmgr.net/media/img/screenshots/Create.jpg)
+![Create Instance](http://i60.tinypic.com/3309w0o.jpg)
 
 ### Storages
 ![Storage Pool](https://www.webvirtmgr.net/media/img/screenshots/Storage.jpg)
@@ -23,10 +23,7 @@
 ![Snapshots](https://www.webvirtmgr.net/media/img/screenshots/Snapshot.jpg)
 
 ### Instance
-![Instance](https://www.webvirtmgr.net/media/img/screenshots/Instance.jpg)
-
-### Instance Statistics 
-![Instance](https://www.webvirtmgr.net/media/img/screenshots/InstStatistics.jpg)
+![Instance](http://i59.tinypic.com/4lhgtv.jpg)
 
 ### Console
-![Console](https://www.webvirtmgr.net/media/img/screenshots/console.png)
+![Console](http://i62.tinypic.com/25ko16u.jpg)

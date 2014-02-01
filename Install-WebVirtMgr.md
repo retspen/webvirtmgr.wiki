@@ -64,7 +64,7 @@ Restart nginx service:
 
     $ sudo service nginx restart
 
-## 4. Setup Websoket proxy (noVNC)
+## 4. Setup Websoket proxy (noVNC) and Supervisor
 
 ### CentOS, RedHat, Fedora
 

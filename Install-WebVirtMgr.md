@@ -42,14 +42,7 @@ Enter the user information:
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/
-
-### CentOS, RedHat, Fedora
-
     $ sudo chown -R root:root /var/www/webvirtmgr
-
-### Debian 7, Ubuntu 12.04 and above
-
-    $ sudo chown -R www-data:www-data /var/www/webvirtmgr
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 
@@ -68,9 +61,9 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         }
     }
 
-Reload nginx service:
+Restart nginx service:
 
-    $ sudo service nginx reload
+    $ sudo service nginx restart
 
 ## 4. Setup Websoket proxy (noVNC)
 
@@ -104,8 +97,6 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     redirect_stderr=true
     user=www-data
 
-
-    
 ## 5. Update
 
 ### Read README.md check settings (maybe something has changed) and then:

@@ -42,7 +42,6 @@ Enter the user information:
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/
-    $ sudo chown -R root:root /var/www/webvirtmgr
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 
@@ -74,6 +73,18 @@ Run:
     $ sudo cp /var/www/webvirtmgr/conf/initd/webvirtmgr-novnc-redhat /etc/init.d/webvirtmgr-novnc
     $ sudo service webvirtmgr-novnc start
     $ sudo chkconfig webvirtmgr-novnc on
+    $ sudo chown -R nginx:nginx /var/www/webvirtmgr
+
+Add this line in file <code>/etc/supervisor.conf</code>:
+
+    [program:webvirtmgr]
+    command=/usr/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py
+    directory=/var/www/webvirtmgr
+    autostart=true
+    autorestart=true
+    stdout_logfile=/var/log/supervisor/webvirtmgr.log
+    redirect_stderr=true
+    user=nginx
 
 ### Debian, Ubuntu
 
@@ -85,6 +96,7 @@ Run:
     $ sudo cp /var/www/webvirtmgr/conf/initd/webvirtmgr-novnc-ubuntu /etc/init.d/webvirtmgr-novnc
     $ sudo service webvirtmgr-novnc start
     $ sudo update-rc.d webvirtmgr-novnc defaults
+    $ sudo chown -R www-data:www-data /var/www/webvirtmgr
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 

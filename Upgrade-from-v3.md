@@ -4,9 +4,13 @@ Fedora, CentOS, RedHat:
 
     $ sudo service httpd stop
 
-or Ubuntu, Debian:
+or Debian:
 
     $ sudo service apache stop
+
+or Ubuntu:
+
+    $ sudo service apache2 stop
 
 ### Copy data from DB:
 

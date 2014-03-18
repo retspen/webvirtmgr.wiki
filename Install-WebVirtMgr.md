@@ -109,6 +109,10 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     redirect_stderr=true
     user=www-data
 
+### Restart supervisor daemon
+
+    $ sudo service supervisord restart
+
 ## 5. Update
 
 ### Read README.md check settings (maybe something has changed) and then:

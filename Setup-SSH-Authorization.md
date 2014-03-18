@@ -1,17 +1,17 @@
-### Create SSH privat key (Where installed WebVirtMgr)
+### Create SSH private key (On system where WebVirtMgr is installed)
 
-Find directory user Apache (Ubuntu,Debian: "www-data", Fedora,CentOS: "apache"):
+Find directory for Apache user (Ubuntu,Debian: "www-data", Fedora,CentOS: "apache"):
 
     $ sudo cat /etc/passwd | grep apache | tr ":" " " | awk '{print $6}'
     /var/www
 
-Create .ssh directory for user Apache:
+Create .ssh directory for Apache user:
 
     $ sudo mkdir /var/www/.ssh
     $ sudo chmod 700 /var/www/.ssh
     $ sudo vi /var/www/.ssh/config
 
-File <code>/var/www/.ssh/config</code> must contains:
+File <code>/var/www/.ssh/config</code> must contain:
 
     StrictHostKeyChecking=no
     UserKnownHostsFile=/dev/null 
@@ -21,12 +21,12 @@ Create SSH public key in folder <code>/var/www/.ssh/id_rsa</code>:
     $ sudo ssh-keygen
     Enter file in which to save the key (/root/.ssh/id_rsa): /var/www/.ssh/id_rsa
 
-Change owner and permissions to folder <code>/var/www/.ssh</code> (Ubuntu: "www-data."; Fedora,CentOS: "apache."):
+Change owner and permissions for folder <code>/var/www/.ssh</code> (Ubuntu: "www-data."; Fedora,CentOS: "apache."):
 
     $ sudo chmod -R 0600 /var/www/.ssh/config
     $ sudo chown -R apache:apache /var/www/.ssh
 
-### Setup SSH public key (Host Sever)
+### Set up SSH public key (On libvirt Host Server)
 
 Create user for manager libvirt:
 
@@ -40,7 +40,7 @@ Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/auth
     $ sudo chmod 0600 /home/webvirtmgr/.ssh/authorized_keys
     $ sudo chown -R webvirtmgr:webvirtmgr /home/webvirtmgr/.ssh
 
-**Setup permissions for manage libvirt**
+**Set up permissions to manage libvirt**
 
 **Ubuntu:**
 

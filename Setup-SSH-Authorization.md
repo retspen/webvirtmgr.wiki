@@ -48,7 +48,7 @@ Copy <code>/var/www/.ssh/id_rsa.pub</code> to folder (on server) <code>.ssh/auth
 
 **Fedora, CentOS:**
 
-Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permission for user <code>webvirtmgr</code>):
+Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permissions for user <code>webvirtmgr</code>):
 
     [Remote libvirt SSH access]
     Identity=unix-user:webvirtmgr

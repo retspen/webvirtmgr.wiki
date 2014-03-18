@@ -64,7 +64,7 @@ Restart nginx service:
 
     $ sudo service nginx restart
 
-## 4. Setup Websoket proxy (noVNC) and Supervisor
+## 4. Setup Websocket proxy (noVNC) and Supervisor
 
 ### CentOS, RedHat, Fedora
 
@@ -75,7 +75,7 @@ Run:
     $ sudo chkconfig webvirtmgr-novnc on
     $ sudo chown -R nginx:nginx /var/www/webvirtmgr
 
-Add this line in file <code>/etc/supervisor.conf</code>:
+Add these lines to end of file <code>/etc/supervisord.conf</code>:
 
     [program:webvirtmgr]
     command=/usr/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py

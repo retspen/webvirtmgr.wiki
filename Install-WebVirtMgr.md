@@ -111,7 +111,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
 ### Restart supervisor daemon
 
-    $ sudo service supervisord restart
+    $ sudo service supervisor restart
 
 ## 5. Update
 

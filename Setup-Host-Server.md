@@ -6,7 +6,7 @@
 <pre>
 $ curl http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>
-or if not have <code>curl</code>
+or if haven't <code>curl</code>
 <pre>
 $ wget -O - http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>

@@ -27,6 +27,7 @@ Run:
     $ cd webvirtmgr
     $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS)
     $ ./manage.py syncdb
+    $ ./manage.py collectstatic
     
 Enter the user information:
 

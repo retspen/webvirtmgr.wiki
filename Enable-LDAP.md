@@ -11,7 +11,9 @@ and run next command:
 Add to settings.py as follows:
 
 ```
+import ldap
 from django_auth_ldap.config import LDAPSearch,GroupOfUniqueNamesType
+
 AUTHENTICATION_BACKENDS = (
     'django_auth_ldap.backend.LDAPBackend',
     'django.contrib.auth.backends.ModelBackend',

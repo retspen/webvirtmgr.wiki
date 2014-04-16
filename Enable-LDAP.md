@@ -8,7 +8,7 @@ and run next command:
 
     $ sudo pip install -r requirements.txt
 
-Add to settings.py as follows:
+Rename <code>local_settings.py.example</code> to <code>local_settings.py</code> in <code>webvirtmgr/local</code> directory:
 
 ```
 import ldap
@@ -18,12 +18,14 @@ AUTHENTICATION_BACKENDS = (
     'django_auth_ldap.backend.LDAPBackend',
     'django.contrib.auth.backends.ModelBackend',
 )
+
 AUTH_LDAP_GLOBAL_OPTIONS = {
   ldap.OPT_X_TLS_REQUIRE_CERT: True,
   ldap.OPT_X_TLS_DEMAND: True,
   ldap.OPT_REFERRALS: False,
   ldap.OPT_X_TLS_CACERTDIR: "/etc/pki/tls/certs/",
 }
+
 AUTH_LDAP_SERVER_URI = "ldaps://ldapserverhostname.example.com"
 AUTH_LDAP_BIND_DN = "uid=binduser,ou=systemusers,dc=example,dc=com"
 AUTH_LDAP_BIND_PASSWORD = "<ldapbindpassword>"

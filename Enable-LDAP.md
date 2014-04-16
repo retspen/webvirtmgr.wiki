@@ -8,7 +8,7 @@ and run next command:
 
     $ sudo pip install -r requirements.txt
 
-Rename <code>local_settings.py.example</code> to <code>local_settings.py</code> in <code>webvirtmgr/local</code> directory:
+Rename <code>local_settings.py.example</code> to <code>local_settings.py</code> in <code>webvirtmgr/local</code> directory and uncomment next line:
 
 ```
 import ldap

@@ -40,7 +40,7 @@ Run:
     $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm python-meld3-0.6.10-2.1.noarch.rpm 
 
 
-## 2.1 Setup (RedHat, Fedora, CentOS,  )
+## 2. Setup (RedHat, Fedora, CentOS,  )
 
 Run: 
     
@@ -50,14 +50,6 @@ Run:
     $ ./manage.py syncdb
     $ ./manage.py collectstatic
 
-2.2   Setup ( OpenSuse )
-
-Run: 
-    
-    $ git clone git://github.com/retspen/webvirtmgr.git
-    $ cd webvirtmgr
-    $ ./manage.py syncdb
-    $ ./manage.py collectstatic
     
 Enter the user information:
 

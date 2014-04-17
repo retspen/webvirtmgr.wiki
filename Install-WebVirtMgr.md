@@ -20,6 +20,7 @@ Run:
     $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx 
 
 ### OpenSuse 13.1 and above
+  # libVirt+kvm   
    $ sudo zypper in cyrus-sasl-digestmd5 dmidecode dnsmasq ebtables gnutls libapparmor1 libavahi-client3 libavahi-common3 libcgroup1 libdaemon0 libmnl0 \
   libnetcontrol0 libnetfilter_conntrack3 libnl-config libnl3-200 libnuma1 libpcap1 libvirt libvirt-client libvirt-daemon \
   libvirt-daemon-config-network libvirt-daemon-config-nwfilter libvirt-daemon-driver-interface libvirt-daemon-driver-libxl \
@@ -27,7 +28,8 @@ Run:
   libvirt-daemon-driver-qemu libvirt-daemon-driver-secret libvirt-daemon-driver-storage libvirt-daemon-driver-uml libvirt-daemon-driver-vbox \
   libvirt-daemon-driver-xen libvirt-doc libyajl2 lzop nfs-kernel-server open-iscsi qemu-tools radvd xen-libs 
 
-    $ sudo zypper install novnc nginx libvirt-python libxml2-python python-websockify \
+    #  WebVirtMgr deps
+    $ sudo zypper install novnc nginx\
     libblas3 libgfortran3 liblapack3 libquadmath0 libvirt-python python-libxml2 python-numpy \
     python-pip python-pyOpenSSL python-setuptools   python-websockify
 
@@ -106,6 +108,27 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     redirect_stderr=true
     user=nginx
 
+### OpenSuSE
+
+Run:
+
+    $ sudo cp /srv/www/htdocs/webvirtmgr/conf/initd/webvirtmgr-novnc-suse /etc/init.d/webvirtmgr-novnc
+    $ sudo service webvirtmgr-novnc start
+    $ sudo chkconfig webvirtmgr-novnc on
+    $ sudo chown -R nginx:nginx /srv/www/htdocs/webvirtmgr
+
+Add these lines to end of file <code>/etc/supervisord.conf</code>:
+
+    [program:webvirtmgr]
+    command=/usr/bin/python /srv/www/htdocs/webvirtmgr/manage.py run_gunicorn -c /srv/www/htdocs/webvirtmgr/conf/gunicorn.conf.py
+    directory=/srv/www/htdocs/webvirtmgr
+    autostart=true
+    autorestart=true
+    stdout_logfile=/var/log/supervisor/webvirtmgr.log
+    redirect_stderr=true
+    user=nginx
+
+
 ### Debian, Ubuntu
 
 Run: 
@@ -133,13 +156,23 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ sudo service supervisor restart
 
-## 5. Update
+## 5.1 Update  - CentOS, RedHat, Fedora, Debian & Ubuntu
 
 ### Read README.md check settings (maybe something has changed) and then:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
     $ sudo service supervisor restart
+
+## 5.2 Update  - OpenSuSE 
+
+### Read README.md check settings (maybe something has changed) and then:
+
+    $ cd /srv/www/htdocs/webvirtmgr
+    $ sudo git pull
+    $ sudo service supervisor restart
+
+
 
 ## 6. Debug
 

@@ -19,13 +19,20 @@ Run:
 
     $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx
 
+### OpenSuse 13.1 and above
+    $ sudo zypper install novnc nginx libvirt-python libxml2-python python-websockify python-pip
+     grab supervisor-3.0-4.3.noarch.rpm from https://build.opensuse.org/package/binaries/devel:languages:python/supervisor?repository=openSUSE_13.1, 
+    $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm
+
+
+
 ## 2. Setup
 
 Run: 
     
     $ git clone git://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
-    $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS)
+    $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS, OpenSuse)
     $ ./manage.py syncdb
     $ ./manage.py collectstatic
     
@@ -42,7 +49,7 @@ Enter the user information:
 ## 3. Setup Nginx
 
     $ cd ..
-    $ sudo mv webvirtmgr /var/www/
+    $ sudo mv webvirtmgr /var/www/             ( Opensuse : /srv/www/htdocs )
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 
@@ -50,7 +57,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         listen 80;
 
         server_name domain.test;
-        #access_log /var/log/nginx/webvirtmgr_access_log;
+        #access_log /var/log/nginx/webvirtmgr_access_log; 
 
         location / {
             proxy_pass http://127.0.0.1:8000;

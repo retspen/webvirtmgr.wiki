@@ -32,7 +32,9 @@ Run:
     python-pip python-pyOpenSSL python-setuptools   python-websockify
 
      grab supervisor-3.0-4.3.noarch.rpm from https://build.opensuse.org/package/binaries/devel:languages:python/supervisor?repository=openSUSE_13.1, 
-    $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm
+     grab python-meld3 from https://build.opensuse.org/package/binaries/devel:languages:python/python-meld3?repository=openSUSE_13.1
+
+    $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm python-meld3-0.6.10-2.1.noarch.rpm 
 
 
 

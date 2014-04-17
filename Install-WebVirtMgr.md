@@ -32,7 +32,7 @@ Run:
     $ sudo zypper install novnc nginx\
     libblas3 libgfortran3 liblapack3 libquadmath0 libvirt-python python-libxml2 python-numpy \
     python-pip python-pyOpenSSL python-setuptools   python-websockify \
-    python-django python3-django-appconf
+    python-django python3-django-appconf python-gunicorn python-lockfile python-django-auth-ldap
 
      grab supervisor-3.0-4.3.noarch.rpm from https://build.opensuse.org/package/binaries/devel:languages:python/supervisor?repository=openSUSE_13.1, 
      grab python-meld3 from https://build.opensuse.org/package/binaries/devel:languages:python/python-meld3?repository=openSUSE_13.1
@@ -40,14 +40,22 @@ Run:
     $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm python-meld3-0.6.10-2.1.noarch.rpm 
 
 
-
-## 2. Setup
+## 2.1 Setup (RedHat, Fedora, CentOS,  )
 
 Run: 
     
     $ git clone git://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
     $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS, OpenSuse)
+    $ ./manage.py syncdb
+    $ ./manage.py collectstatic
+
+2.2   Setup ( OpenSuse )
+
+Run: 
+    
+    $ git clone git://github.com/retspen/webvirtmgr.git
+    $ cd webvirtmgr
     $ ./manage.py syncdb
     $ ./manage.py collectstatic
     

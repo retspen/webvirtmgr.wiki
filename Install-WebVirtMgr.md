@@ -31,7 +31,8 @@ Run:
     #  WebVirtMgr deps
     $ sudo zypper install novnc nginx\
     libblas3 libgfortran3 liblapack3 libquadmath0 libvirt-python python-libxml2 python-numpy \
-    python-pip python-pyOpenSSL python-setuptools   python-websockify
+    python-pip python-pyOpenSSL python-setuptools   python-websockify \
+    python-django python3-django-appconf
 
      grab supervisor-3.0-4.3.noarch.rpm from https://build.opensuse.org/package/binaries/devel:languages:python/supervisor?repository=openSUSE_13.1, 
      grab python-meld3 from https://build.opensuse.org/package/binaries/devel:languages:python/python-meld3?repository=openSUSE_13.1

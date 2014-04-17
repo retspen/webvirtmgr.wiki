@@ -17,10 +17,20 @@ Run:
 
 Run:
 
-    $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx
+    $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx 
 
 ### OpenSuse 13.1 and above
-    $ sudo zypper install novnc nginx libvirt-python libxml2-python python-websockify python-pip
+   $ sudo zypper in cyrus-sasl-digestmd5 dmidecode dnsmasq ebtables gnutls libapparmor1 libavahi-client3 libavahi-common3 libcgroup1 libdaemon0 libmnl0 \
+  libnetcontrol0 libnetfilter_conntrack3 libnl-config libnl3-200 libnuma1 libpcap1 libvirt libvirt-client libvirt-daemon \
+  libvirt-daemon-config-network libvirt-daemon-config-nwfilter libvirt-daemon-driver-interface libvirt-daemon-driver-libxl \
+  libvirt-daemon-driver-lxc libvirt-daemon-driver-network libvirt-daemon-driver-nodedev libvirt-daemon-driver-nwfilter \
+  libvirt-daemon-driver-qemu libvirt-daemon-driver-secret libvirt-daemon-driver-storage libvirt-daemon-driver-uml libvirt-daemon-driver-vbox \
+  libvirt-daemon-driver-xen libvirt-doc libyajl2 lzop nfs-kernel-server open-iscsi qemu-tools radvd xen-libs \
+
+    $ sudo zypper install novnc nginx libvirt-python libxml2-python python-websockify \
+    libblas3 libgfortran3 liblapack3 libquadmath0 libvirt-python python-libxml2 python-numpy \
+    python-pip python-pyOpenSSL python-setuptools   python-websockify
+
      grab supervisor-3.0-4.3.noarch.rpm from https://build.opensuse.org/package/binaries/devel:languages:python/supervisor?repository=openSUSE_13.1, 
     $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm
 

@@ -38,7 +38,8 @@ Run:
      grab python-meld3 from https://build.opensuse.org/package/binaries/devel:languages:python/python-meld3?repository=openSUSE_13.1
 
     $ sudo rpm -i  supervisor-3.0-4.3.noarch.rpm python-meld3-0.6.10-2.1.noarch.rpm 
-
+    $ sudo mkdir /var/log/supervisor
+    $ sudo chkconfig supervisord on
 
 ## 2. Setup (RedHat, Fedora, CentOS,  )
 
@@ -65,6 +66,7 @@ Enter the user information:
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/             ( Opensuse : /srv/www/htdocs )
+    
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 
@@ -86,6 +88,9 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
 Restart nginx service:
 
     $ sudo service nginx restart
+
+make it permanet service: ( OpenSusE ,CentOS, RedHat, Fedora)
+   $ sudo  chkconfig supervisord on
 
 ## 4. Setup Websocket proxy (noVNC) and Supervisor
 

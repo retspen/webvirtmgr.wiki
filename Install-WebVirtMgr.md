@@ -41,7 +41,7 @@ Run:
     $ sudo mkdir /var/log/supervisor
     $ sudo chkconfig supervisord on
 
-## 2. Setup (RedHat, Fedora, CentOS,  )
+## 2. Install python requirements and setup Django environment
 
 Run: 
     

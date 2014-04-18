@@ -65,7 +65,8 @@ Enter the user information:
 ## 3. Setup Nginx
 
     $ cd ..
-    $ sudo mv webvirtmgr /var/www/             ( Opensuse : /srv/www/htdocs )
+    $ sudo mv webvirtmgr /var/www/         ( CentOS, RedHat, Fedora)      
+    $ sudo mv webvirtmgr /srv/www/         ( OpenSuSe )    
     
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
@@ -118,16 +119,16 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
 
 Run:
 
-    $ sudo cp /srv/www/htdocs/webvirtmgr/conf/initd/webvirtmgr-novnc-suse /etc/init.d/webvirtmgr-novnc
+    $ sudo cp /srv/www/webvirtmgr/conf/initd/webvirtmgr-novnc-suse /etc/init.d/webvirtmgr-novnc
     $ sudo service webvirtmgr-novnc start
     $ sudo chkconfig webvirtmgr-novnc on
-    $ sudo chown -R nginx:nginx /srv/www/htdocs/webvirtmgr
+    $ sudo chown -R nginx:nginx /srv/www/webvirtmgr
 
 Add these lines to end of file <code>/etc/supervisord.conf</code>:
 
     [program:webvirtmgr]
-    command=/usr/bin/python /srv/www/htdocs/webvirtmgr/manage.py run_gunicorn -c /srv/www/htdocs/webvirtmgr/conf/gunicorn.conf.py
-    directory=/srv/www/htdocs/webvirtmgr
+    command=/usr/bin/python /srv/www/webvirtmgr/manage.py run_gunicorn -c /srv/www/webvirtmgr/conf/gunicorn.conf.py
+    directory=/srv/www/webvirtmgr
     autostart=true
     autorestart=true
     stdout_logfile=/var/log/supervisor/webvirtmgr.log
@@ -174,7 +175,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
 ### Read README.md check settings (maybe something has changed) and then:
 
-    $ cd /srv/www/htdocs/webvirtmgr
+    $ cd /srv/www/webvirtmgr
     $ sudo git pull
     $ sudo service supervisor restart
 

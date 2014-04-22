@@ -170,6 +170,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ cd /var/www/webvirtmgr
     $ sudo git pull
     $ sudo service supervisor restart
+    $ sudo service webvritmgr-novnc restart
 
 ## 5.2 Update  - OpenSuSE 
 

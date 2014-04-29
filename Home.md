@@ -16,4 +16,6 @@ WebVirtMgr is a libvirt-based Web interface for managing virtual machines. It al
 
 - [[noVNC|noVNC]]
 
+- [[WebVirtMgr with MySQL on CentOS 6.5 and nginx setup notes|https://github.com/retspen/webvirtmgr/issues/247]]
+
 - [[Screenshots|Screenshots]]

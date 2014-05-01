@@ -62,6 +62,12 @@ Enter the user information:
     Password (again): xxxxxx (Put: confirm password)
     Superuser created successfully.
 
+### Adding additional superusers
+
+Run: 
+    
+    $ ./manage.py createsuperuser
+
 ## 3. Setup Nginx
 
     $ cd ..

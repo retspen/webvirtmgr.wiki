@@ -172,7 +172,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
 ### Restart supervisor daemon
 
-    $ sudo service supervisor restart
+    $ sudo service supervisor stop
+    $ sudo service supervisor start
 
 ## 5.1 Update  - CentOS, RedHat, Fedora, Debian & Ubuntu
 

@@ -175,15 +175,6 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ sudo service supervisor stop
     $ sudo service supervisor start
 
-## 5.1 Update  - Debian & Ubuntu
-
-### Read README.md check settings (maybe something has changed) and then:
-
-    $ cd /var/www/webvirtmgr
-    $ sudo git pull
-    $ sudo service supervisor restart
-    $ sudo service webvirtmgr-novnc restart
-
 ## 5.1 Update  - CentOS, RedHat, Fedora
 
 ### Read README.md check settings (maybe something has changed) and then:
@@ -193,6 +184,15 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ sudo service supervisord restart
     $ sudo service webvirtmgr-novnc restart
 
+## 5.1 Update  - Debian & Ubuntu
+
+### Read README.md check settings (maybe something has changed) and then:
+
+    $ cd /var/www/webvirtmgr
+    $ sudo git pull
+    $ sudo service supervisor restart
+    $ sudo service webvirtmgr-novnc restart
+
 ## 5.2 Update  - OpenSuSE 
 
 ### Read README.md check settings (maybe something has changed) and then:
@@ -200,7 +200,6 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ cd /srv/www/webvirtmgr
     $ sudo git pull
     $ sudo service supervisor restart
-
 
 
 ## 6. Debug

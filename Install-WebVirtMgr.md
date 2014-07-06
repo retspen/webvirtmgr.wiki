@@ -172,8 +172,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
 ### Restart supervisor daemon
 
-    $ sudo service supervisor stop
-    $ sudo service supervisor start
+    $ sudo service supervisord stop
+    $ sudo service supervisord start
 
 ## 5.1 Update  - CentOS, RedHat, Fedora
 
@@ -190,7 +190,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
-    $ sudo service supervisor restart
+    $ sudo service supervisord restart
     $ sudo service webvirtmgr-novnc restart
 
 ## 5.2 Update  - OpenSuSE 
@@ -199,7 +199,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /srv/www/webvirtmgr
     $ sudo git pull
-    $ sudo service supervisor restart
+    $ sudo service supervisord restart
 
 
 ## 6. Debug

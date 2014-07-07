@@ -199,6 +199,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /srv/www/webvirtmgr
     $ sudo git pull
+    $ sudo ./manager.py collectstatic
+    $ sudo service webvirtmgr-novnc restart
     $ sudo service supervisord restart
 
 

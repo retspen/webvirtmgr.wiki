@@ -1,3 +1,4 @@
+## Documentation is slightly outdated as webvirtmgr uses nginx now!
 ### Create SSH private key (On system where WebVirtMgr is installed)
 
 Find directory for Apache user (Ubuntu,Debian: "www-data", Fedora,CentOS: "apache"):

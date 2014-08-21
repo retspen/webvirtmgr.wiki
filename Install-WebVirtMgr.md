@@ -42,6 +42,14 @@ Run:
     $ sudo mkdir /var/log/supervisor
     $ sudo chkconfig supervisord on
 
+### Arch Linux
+
+```
+pacman -S libvirt libvirt-python python2 python2-pip
+```
+
+Since WebVirtMgr needs Python 2 to function, you need to run `./manage.py` as `python2 ./manage.py`. For installing dependencies use `pip2` instead of `pip`. 
+
 ## 2. Install python requirements and setup Django environment
 
 Run: 
@@ -104,6 +112,8 @@ Restart nginx service:
 make it permanet service: ( OpenSusE ,CentOS, RedHat, Fedora)
    $ sudo  chkconfig supervisord on
 
+
+``` 
 ## 4. Setup Websocket proxy (noVNC) and Supervisor
 
 ### CentOS, RedHat, Fedora

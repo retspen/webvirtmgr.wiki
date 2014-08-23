@@ -46,6 +46,7 @@ Run:
 
 ```
 pacman -S libvirt libvirt-python python2 python2-pip
+yaourt -S websockify # from AUR
 ```
 
 Since WebVirtMgr needs Python 2 to function, you need to run `./manage.py` as `python2 ./manage.py`. For installing dependencies use `pip2` instead of `pip`. 

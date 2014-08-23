@@ -44,12 +44,13 @@ Run:
 
 ### Arch Linux
 
+Use webvirtmgr-git package from AUR
+
 ```
-pacman -S libvirt libvirt-python python2 python2-pip
-yaourt -S websockify # from AUR
+yaourt -S webvirtmgr-git
 ```
 
-Since WebVirtMgr needs Python 2 to function, you need to run `./manage.py` as `python2 ./manage.py`. For installing dependencies use `pip2` instead of `pip`. 
+Then perform what you were told to do by `post_install` trigger. Do **skip** step 2.
 
 ## 2. Install python requirements and setup Django environment
 

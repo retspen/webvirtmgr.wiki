@@ -189,15 +189,14 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     redirect_stderr=true
     user=www-data
 
-   [program:webvirtmgri-novnc]
-   command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
-   directory=/var/www/webvirtmgr
-   autostart=true
-   autorestart=true
-   stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
-   redirect_stderr=true
-   user=www-data
-
+    [program:webvirtmgri-novnc]
+    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
+    directory=/var/www/webvirtmgr
+    autostart=true
+    autorestart=true
+    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    redirect_stderr=true
+    user=www-data
 
 ### Restart supervisor daemon
 

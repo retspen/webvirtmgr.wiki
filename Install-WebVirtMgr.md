@@ -112,10 +112,9 @@ Restart nginx service:
     $ sudo service nginx restart
 
 make it permanet service: ( OpenSusE ,CentOS, RedHat, Fedora)
-   $ sudo  chkconfig supervisord on
+    
+    $ sudo  chkconfig supervisord on
 
-
-``` 
 ## 4. Setup Supervisor
 
 ### CentOS, RedHat, Fedora
@@ -161,14 +160,14 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     redirect_stderr=true
     user=nginx
 
-     [program:webvirtmgri-novnc]
-     command=/usr/bin/python /srv/www/webvirtmgr/console/webvirtmgr-novnc
-     directory=/var/www/webvirtmgr
-     autostart=true
-     autorestart=true
-     stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
-     redirect_stderr=true
-     user=nginx
+    [program:webvirtmgri-novnc]
+    command=/usr/bin/python /srv/www/webvirtmgr/console/webvirtmgr-novnc
+    directory=/var/www/webvirtmgr
+    autostart=true
+    autorestart=true
+    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    redirect_stderr=true
+    user=nginx
 
 ### Debian, Ubuntu
 
@@ -199,6 +198,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
    redirect_stderr=true
    user=www-data
 
+
 ### Restart supervisor daemon
 
     $ sudo service supervisord stop
@@ -210,8 +210,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
+    $ sudo ./manager.py collectstatic
     $ sudo service supervisord restart
-    $ sudo service webvirtmgr-novnc restart
 
 ## 5.1 Update  - Debian & Ubuntu
 
@@ -219,8 +219,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
+    $ sudo ./manager.py collectstatic
     $ sudo service supervisord restart
-    $ sudo service webvirtmgr-novnc restart
 
 ## 5.2 Update  - OpenSuSE 
 
@@ -229,9 +229,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ cd /srv/www/webvirtmgr
     $ sudo git pull
     $ sudo ./manager.py collectstatic
-    $ sudo service webvirtmgr-novnc restart
     $ sudo service supervisord restart
-
 
 ## 6. Debug
 

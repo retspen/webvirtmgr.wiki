@@ -209,7 +209,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
-    $ sudo ./manager.py collectstatic
+    $ sudo ./manage.py collectstatic
     $ sudo service supervisord restart
 
 ## 5.1 Update  - Debian & Ubuntu
@@ -218,7 +218,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /var/www/webvirtmgr
     $ sudo git pull
-    $ sudo ./manager.py collectstatic
+    $ sudo ./manage.py collectstatic
     $ sudo service supervisord restart
 
 ## 5.2 Update  - OpenSuSE 
@@ -227,7 +227,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
     $ cd /srv/www/webvirtmgr
     $ sudo git pull
-    $ sudo ./manager.py collectstatic
+    $ sudo ./manage.py collectstatic
     $ sudo service supervisord restart
 
 ## 6. Debug

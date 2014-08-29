@@ -116,15 +116,12 @@ make it permanet service: ( OpenSusE ,CentOS, RedHat, Fedora)
 
 
 ``` 
-## 4. Setup Websocket proxy (noVNC) and Supervisor
+## 4. Setup Supervisor
 
 ### CentOS, RedHat, Fedora
 
 Run:
 
-    $ sudo cp /var/www/webvirtmgr/conf/initd/webvirtmgr-novnc-redhat /etc/init.d/webvirtmgr-novnc
-    $ sudo service webvirtmgr-novnc start
-    $ sudo chkconfig webvirtmgr-novnc on
     $ sudo chown -R nginx:nginx /var/www/webvirtmgr
 
 Add these lines to end of file <code>/etc/supervisord.conf</code>:
@@ -138,13 +135,19 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     log_stderr=true
     user=nginx
 
+    [program:webvirtmgri-novnc]
+    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
+    directory=/var/www/webvirtmgr
+    autostart=true
+    autorestart=true
+    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    redirect_stderr=true
+    user=nginx
+
 ### OpenSuSE
 
 Run:
 
-    $ sudo cp /srv/www/webvirtmgr/conf/initd/webvirtmgr-novnc-suse /etc/init.d/webvirtmgr-novnc
-    $ sudo service webvirtmgr-novnc start
-    $ sudo chkconfig webvirtmgr-novnc on
     $ sudo chown -R nginx:nginx /srv/www/webvirtmgr
 
 Add these lines to end of file <code>/etc/supervisord.conf</code>:
@@ -158,6 +161,14 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     redirect_stderr=true
     user=nginx
 
+     [program:webvirtmgri-novnc]
+     command=/usr/bin/python /srv/www/webvirtmgr/console/webvirtmgr-novnc
+     directory=/var/www/webvirtmgr
+     autostart=true
+     autorestart=true
+     stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+     redirect_stderr=true
+     user=nginx
 
 ### Debian, Ubuntu
 
@@ -166,9 +177,6 @@ Run:
     $ sudo service novnc stop
     $ sudo update-rc.d -f novnc remove
     $ sudo rm /etc/init.d/novnc
-    $ sudo cp /var/www/webvirtmgr/conf/initd/webvirtmgr-novnc-ubuntu /etc/init.d/webvirtmgr-novnc
-    $ sudo service webvirtmgr-novnc start
-    $ sudo update-rc.d webvirtmgr-novnc defaults
     $ sudo chown -R www-data:www-data /var/www/webvirtmgr
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
@@ -181,6 +189,15 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     stdout_logfile=/var/log/supervisor/webvirtmgr.log
     redirect_stderr=true
     user=www-data
+
+   [program:webvirtmgri-novnc]
+   command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
+   directory=/var/www/webvirtmgr
+   autostart=true
+   autorestart=true
+   stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+   redirect_stderr=true
+   user=www-data
 
 ### Restart supervisor daemon
 

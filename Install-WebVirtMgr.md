@@ -200,8 +200,8 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 
 ### Restart supervisor daemon
 
-    $ sudo service supervisord stop
-    $ sudo service supervisord start
+    $ sudo service supervisor stop
+    $ sudo service supervisor start
 
 ## 5.1 Update  - CentOS, RedHat, Fedora
 
@@ -219,7 +219,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ cd /var/www/webvirtmgr
     $ sudo git pull
     $ sudo ./manage.py collectstatic
-    $ sudo service supervisord restart
+    $ sudo service supervisor restart
 
 ## 5.2 Update  - OpenSuSE 
 

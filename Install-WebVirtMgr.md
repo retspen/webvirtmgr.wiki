@@ -94,6 +94,11 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         server_name $hostname;
         #access_log /var/log/nginx/webvirtmgr_access_log; 
 
+        location /static/ {
+            root /var/www/webvirtmgr/webvirtmgr;
+            expires max;
+        }
+
         location / {
             proxy_pass http://127.0.0.1:8000;
             proxy_set_header X-Real-IP $remote_addr;

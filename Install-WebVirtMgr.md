@@ -95,7 +95,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         #access_log /var/log/nginx/webvirtmgr_access_log; 
 
         location /static/ {
-            root /var/www/webvirtmgr/webvirtmgr;
+            root /var/www/webvirtmgr/webvirtmgr; # or /srv instead of /var
             expires max;
         }
 

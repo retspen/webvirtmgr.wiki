@@ -1,6 +1,7 @@
 # For new versions of webvirtmgr
 
 1. Create SSH private key and ssh config options (On system where WebVirtMgr is installed):
+
    $ sudo su - nginx -s /bin/bash
    $ ssh-keygen
    Generating public/private rsa key pair.
@@ -8,10 +9,12 @@
    $ touch .ssh/config && echo -e "StrictHostKeyChecking=no\nUserKnownHostsFile=/dev/null" >> .ssh/config
 
 2. Add webvirt user (on qemu-kvm/libvirt host server):
+
    $ sudo adduser webvirtmgr
    $ sudo passwd webwirtmgr
 
 3. Back to webvirtmgr host and copy public key to qemu-kvm/libvirt host server:
+
    $ sudo su - nginx -s /bin/bash
    $ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host
    Now yum can test the connection by entering

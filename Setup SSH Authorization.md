@@ -2,24 +2,33 @@
 
 1. Create SSH private key and ssh config options (On system where WebVirtMgr is installed):
 
-   $ sudo su - nginx -s /bin/bash
-   $ ssh-keygen
-   Generating public/private rsa key pair.
-   Enter file in which to save the key (path-to-id-rsa-in-nginx-home): Just hit Enter here
-   $ touch .ssh/config && echo -e "StrictHostKeyChecking=no\nUserKnownHostsFile=/dev/null" >> .ssh/config
+   `$ sudo su - nginx -s /bin/bash`
+
+   `$ ssh-keygen`
+
+   `Generating public/private rsa key pair.`
+
+    `Enter file in which to save the key (path-to-id-rsa-in-nginx-home):` _Just hit Enter here!_
+
+    `$ touch .ssh/config && echo -e "StrictHostKeyChecking=no\nUserKnownHostsFile=/dev/null" >> .ssh/config`
 
 2. Add webvirt user (on qemu-kvm/libvirt host server):
 
-   $ sudo adduser webvirtmgr
-   $ sudo passwd webwirtmgr
+   ` $ sudo adduser webvirtmgr`
+
+    `$ sudo passwd webwirtmgr`
 
 3. Back to webvirtmgr host and copy public key to qemu-kvm/libvirt host server:
 
-   $ sudo su - nginx -s /bin/bash
-   $ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host
-   Now yum can test the connection by entering
-   $ ssh webvirtmgr@qemu-kvm-libvirt-host
-   You should connect without entering a password.
+    `$ sudo su - nginx -s /bin/bash`
+
+    `$ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host`
+
+    Now yum can test the connection by entering:
+
+    `$ ssh webvirtmgr@qemu-kvm-libvirt-host`
+
+    You should connect without entering a password.
 
 4. Set up permissions to manage libvirt (on qemu-kvm/libvirt host server):
 
@@ -29,7 +38,7 @@
 
 **Fedora, CentOS:**
 
-Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permissions for user <code>webvirtmgr</code>):
+Create file <code>/etc/polkit-1/localauthority/50-local.d/50-libvirt-remote-access.pkla</code> (permissions for user <code>webvirtmgr</code>):# 
 
     [Remote libvirt SSH access]
     Identity=unix-user:webvirtmgr

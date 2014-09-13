@@ -11,6 +11,7 @@
     `Enter file in which to save the key (path-to-id-rsa-in-nginx-home):` _Just hit Enter here!_
 
     `$ touch .ssh/config && echo -e "StrictHostKeyChecking=no\nUserKnownHostsFile=/dev/null" >> .ssh/config`
+    
     `$ chmod 0600 .ssh/config`
 
 2. Add webvirt user (on qemu-kvm/libvirt host server):

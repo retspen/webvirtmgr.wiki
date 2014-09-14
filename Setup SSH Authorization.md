@@ -26,7 +26,7 @@
 
     `$ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host`
 
-Or if you changed the default SSH port use:
+    Or if you changed the default SSH port use:
 
     `$ ssh-copy-id -P YOUR_SSH_PORT webvirtmgr@qemu-kvm-libvirt-host`
 
@@ -34,7 +34,7 @@ Now change the SSH port in the webvirtmgr configuration file /var/www/webvirtmgr
 
 `SSH_PORT = YOUR_SSH_PORT`
 
-    Now you can test the connection by entering:
+Now you can test the connection by entering:
 
     `$ ssh webvirtmgr@qemu-kvm-libvirt-host`
 

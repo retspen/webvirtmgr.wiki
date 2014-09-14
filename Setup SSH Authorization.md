@@ -30,10 +30,6 @@
 
     `$ ssh-copy-id -P YOUR_SSH_PORT webvirtmgr@qemu-kvm-libvirt-host`
 
-Now change the SSH port in the webvirtmgr configuration file /var/www/webvirtmgr/vrtManager/connection.py (ONLY if your SSH server doesn't use port 22):
-
-`SSH_PORT = YOUR_SSH_PORT`
-
 Now you can test the connection by entering:
 
     $ ssh webvirtmgr@qemu-kvm-libvirt-host

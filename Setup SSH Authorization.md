@@ -36,13 +36,13 @@ Now change the SSH port in the webvirtmgr configuration file /var/www/webvirtmgr
 
 Now you can test the connection by entering:
 
-    `$ ssh webvirtmgr@qemu-kvm-libvirt-host`
+    $ ssh webvirtmgr@qemu-kvm-libvirt-host
 
 For a non-standard SSH port use:
 
-    `$ ssh -P YOUR_SSH_PORT webvirtmgr@qemu-kvm-libvirt-host`
+    $ ssh -P YOUR_SSH_PORT webvirtmgr@qemu-kvm-libvirt-host
 
-    You should connect without entering a password.
+You should connect without entering a password.
 
 4. Set up permissions to manage libvirt (on qemu-kvm/libvirt host server):
 

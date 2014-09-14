@@ -26,9 +26,20 @@
 
     `$ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host`
 
+Or if you changed the default SSH port use:
+
+    `$ ssh-copy-id -P PORT webvirtmgr@qemu-kvm-libvirt-host`
+Now change the SSH port in the webvirtmgr configuration file /var/www/webvirtmgr/vrtManager/connection.py (ONLY if your SSH server doesn't use port 22):
+
+`SSH_PORT = YOUR_SSH_PORT`
+
     Now yum can test the connection by entering:
 
     `$ ssh webvirtmgr@qemu-kvm-libvirt-host`
+
+For a non-standard SSH port use:
+
+    `$ ssh -P 10022 webvirtmgr@qemu-kvm-libvirt-host`
 
     You should connect without entering a password.
 

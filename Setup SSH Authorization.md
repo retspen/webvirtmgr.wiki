@@ -25,7 +25,6 @@
     `$ sudo su - nginx -s /bin/bash`
 
     `$ ssh-copy-id webvirtmgr@qemu-kvm-libvirt-host`
-
 Or if you changed the default SSH port use:
 
     `$ ssh-copy-id -P PORT webvirtmgr@qemu-kvm-libvirt-host`

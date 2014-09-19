@@ -91,7 +91,7 @@ Example:
 
 You should now be able to access WebVirtMgr by typing localhost:8000 in your browser.
 
-If you really know what you are doing, feet free to continue and setup nginx:
+If you really know what you are doing, feel free to ignore the warning and continue setting up the redirect with nginx:
 
     $ cd ..
     $ sudo mv webvirtmgr /var/www/         ( CentOS, RedHat, Fedora)      

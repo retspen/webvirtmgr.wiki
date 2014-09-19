@@ -90,7 +90,7 @@ Example:
     $ ssh user@server:port -L localhost:8000:localhost:8000 -L localhost:6080:localhost:6080
 
 
-You should now be able to access WebVirtMgr by typing localhost:8000 in your browser. The forwarding of port 6080 is to make noVNC work.
+You should be able to access WebVirtMgr by typing localhost:8000 in your browser after completing the install. Port 6080 is forwarded to make noVNC work.
 
 If you really know what you are doing, feel free to ignore the warning and continue setting up the redirect with nginx:
 

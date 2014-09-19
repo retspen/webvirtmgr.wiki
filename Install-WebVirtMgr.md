@@ -81,6 +81,18 @@ Run:
 
 ## 3. Setup Nginx
 
+Warning: Usually WebVirtMgr is only available from localhost on port 8000. This step will make WebVirtMgr available to everybody on port 80. The webinterface is also unprotected (no https), which means that everybody in between you and the server (people on the same wifi, your local router, your provider, the servers provider, backbones etc.) can see your login credentials in clear text!
+
+Instead you can also skip this step completely + uninstall nginx. By simply redirecting port 8000 to your local machine via SSH. This is much safer because WebVirtMgr is not available to the public any more and you can only access it over an encrypted connection. 
+
+Example:
+
+    $ ssh user@server:port -L localhost:8000:localhost:8000
+
+You should now be able to access WebVirtMgr by typing localhost:8000 in your browser.
+
+If you really know what you are doing, feet free to continue and setup nginx:
+
     $ cd ..
     $ sudo mv webvirtmgr /var/www/         ( CentOS, RedHat, Fedora)      
     $ sudo mv webvirtmgr /srv/www/         ( OpenSuSe )    

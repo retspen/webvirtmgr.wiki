@@ -18,7 +18,7 @@
 
    ` $ sudo adduser webvirtmgr`
 
-    `$ sudo passwd webwirtmgr`
+    `$ sudo passwd webvirtmgr`
 
 3. Back to webvirtmgr host and copy public key to qemu-kvm/libvirt host server:
 

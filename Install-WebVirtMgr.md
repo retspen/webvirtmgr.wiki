@@ -232,6 +232,11 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     $ sudo service supervisor stop
     $ sudo service supervisor start
 
+### CentOS, RedHat, Fedora
+
+    $ sudo service supervisord stop
+    $ sudo service supervisord start
+
 ## 5.1 Update  - CentOS, RedHat, Fedora
 
 ### Read README.md check settings (maybe something has changed) and then:

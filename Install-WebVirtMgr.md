@@ -17,7 +17,7 @@ Run:
 
 Run:
 
-    $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
+    $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
     $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
 
 ### Debian 7, Ubuntu 12.04 and above

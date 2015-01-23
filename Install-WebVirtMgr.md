@@ -163,12 +163,12 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     log_stderr=true
     user=nginx
 
-    [program:webvirtmgri-novnc]
-    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
+    [program:webvirtmgri-console]
+    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-console
     directory=/var/www/webvirtmgr
     autostart=true
     autorestart=true
-    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    stdout_logfile=/var/log/supervisor/webvirtmgr-console.log
     redirect_stderr=true
     user=nginx
 
@@ -189,12 +189,12 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     redirect_stderr=true
     user=nginx
 
-    [program:webvirtmgri-novnc]
-    command=/usr/bin/python /srv/www/webvirtmgr/console/webvirtmgr-novnc
+    [program:webvirtmgri-console]
+    command=/usr/bin/python /srv/www/webvirtmgr/console/webvirtmgr-console
     directory=/var/www/webvirtmgr
     autostart=true
     autorestart=true
-    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    stdout_logfile=/var/log/supervisor/webvirtmgr-console.log
     redirect_stderr=true
     user=nginx
 
@@ -218,12 +218,12 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     redirect_stderr=true
     user=www-data
 
-    [program:webvirtmgri-novnc]
-    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-novnc
+    [program:webvirtmgri-console]
+    command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-console
     directory=/var/www/webvirtmgr
     autostart=true
     autorestart=true
-    stdout_logfile=/var/log/supervisor/webvirtmgr-nonvc.log
+    stdout_logfile=/var/log/supervisor/webvirtmgr-console.log
     redirect_stderr=true
     user=www-data
 

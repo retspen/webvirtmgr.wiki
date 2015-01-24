@@ -203,9 +203,21 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
 Run: 
 
     $ sudo service novnc stop
-    $ sudo update-rc.d -f novnc remove
-    $ sudo rm /etc/init.d/novnc
+    $ sudo insserv -r novnc
+    $ sudo vi /etc/insserv/overrides/novnc
+    #!/bin/sh
+    ### BEGIN INIT INFO
+    # Provides:          nova-novncproxy
+    # Required-Start:    $network $local_fs $remote_fs $syslog
+    # Required-Stop:     $remote_fs
+    # Default-Start:     
+    # Default-Stop:      
+    # Short-Description: Nova NoVNC proxy
+    # Description:       Nova NoVNC proxy
+    ### END INIT INFO
     $ sudo chown -R www-data:www-data /var/www/webvirtmgr
+
+
 
 Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
 

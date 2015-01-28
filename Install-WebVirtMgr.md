@@ -19,6 +19,8 @@ Run:
 
     $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
     $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
+    $ sudo yum -y install gcc python-devel
+    $ sudo pip install numpy
 
 ### Debian 7, Ubuntu 12.04 and above
 
@@ -132,13 +134,49 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         }
     }
 
-Move default.conf out of <code>/etc/nginx/conf.d</code>:
+Open nginx.conf out of <code>/etc/nginx/nginx.conf</code>:
 
-    $ sudo mv /etc/nginx/conf.d/default.conf /root/
+    $ sudo vim /etc/nginx/nginx.conf
+
+Comment the Server Section as it is shown in the example:
+
+    #    server {
+    #        listen       80 default_server;
+    #        server_name  localhost;
+    #        root         /usr/share/nginx/html;
+    #
+    #        #charset koi8-r;
+    #
+    #        #access_log  /var/log/nginx/host.access.log  main;
+    #
+    #        # Load configuration files for the default server block.
+    #        include /etc/nginx/default.d/*.conf;
+    #
+    #        location / {
+    #        }
+    #
+    #        # redirect server error pages to the static page /40x.html
+    #        #
+    #        error_page  404              /404.html;
+    #        location = /40x.html {
+    #        }
+    #
+    #        # redirect server error pages to the static page /50x.html
+    #        #
+    #        error_page   500 502 503 504  /50x.html;
+    #        location = /50x.html {
+    #        }
+    #    }
+
+
 
 Restart nginx service:
 
     $ sudo service nginx restart
+
+Update SELinux policy
+ 
+    /usr/sbin/setsebool httpd_can_network_connect true 
 
 make it permanet service: ( OpenSusE ,CentOS, RedHat, Fedora)
     
@@ -230,7 +268,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     redirect_stderr=true
     user=www-data
 
-    [program:webvirtmgri-console]
+    [program:webvirtmgr-console]
     command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-console
     directory=/var/www/webvirtmgr
     autostart=true

@@ -201,7 +201,7 @@ Add these lines to end of file <code>/etc/supervisord.conf</code>:
     log_stderr=true
     user=nginx
 
-    [program:webvirtmgri-console]
+    [program:webvirtmgr-console]
     command=/usr/bin/python /var/www/webvirtmgr/console/webvirtmgr-console
     directory=/var/www/webvirtmgr
     autostart=true

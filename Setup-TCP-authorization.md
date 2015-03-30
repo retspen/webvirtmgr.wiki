@@ -36,7 +36,8 @@ Please enter your password:
 error: authentication failed: authentication failed
 error: failed to connect to the hypervisor
 </pre>
-<p>Try input login with domain (hostname) <code>sasldblistusers2 -f /etc/libvirt/passwd.db</code></p>
+<p>Try input login with domain (hostname):</p>
 <pre>
-fred@webvirtmgr.net
+$ sasldblistusers2 -f /etc/libvirt/passwd.db
+fred@webvirtmgr.net: userPassword
 </pre>

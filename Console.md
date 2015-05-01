@@ -26,7 +26,7 @@ If a connection is successfully open to the console socket, _webvirtmgr-console_
 
 ### "connect timeout" error
 
-This error mean your web browser fail to connect to websocket proxy server. Firstly, verify that you have properly _webvirtmgr-console_ script (refer to the [dedicated section](#check-your-instances-console-configuration)).
+This error mean your web browser fail to connect to websocket proxy server. Firstly, verify that you have properly configure _webvirtmgr-console_ script (refer to the [dedicated section](#check-webvirtmgr-console-is-properly-configured-and-running)).
 
 Finally, check that your firewall does not block traffic on TCP 6080 port from your web browser.
 
@@ -34,7 +34,7 @@ Finally, check that your firewall does not block traffic on TCP 6080 port from y
 
 This error mean that HTML5 client does not understand the server. It's most often a problem corresponding to a problem on _webvirtmgr-console_ script : Check it's log files in _/var/log/supervisor/webvirtmgr-console*.log_.
 
-In most case, proxy fail to get valid informations of the instance's console or fail to connect on it. It's could be due to an error in the configuration of the _graphics_ device of your instance (refer to the dedicated section).
+In most case, proxy fail to get valid informations of the instance's console or fail to connect on it. It's could be due to an error in the configuration of the _graphics_ device of your instance (refer to the [dedicated section](#check-your-instances-console-configuration)).
 
 ### Check your installation
 

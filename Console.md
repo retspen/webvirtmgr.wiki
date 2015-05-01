@@ -21,3 +21,49 @@ This _token_ will be pass to _webvirtmgr-console_ script trough a cookie. By usi
 * In another case, console socket is open by using visualization hostname (or IP) and the console port.
 
 If a connection is successfully open to the console socket, _webvirtmgr-console_ script will proxying all traffic between it's websocket to the console TCP socket.
+
+## Troubling shoot
+
+### "connect timeout" error
+
+This error mean your web browser fail to connect to websocket proxy server. Firstly, verify that you have properly _webvirtmgr-console_ script (refer to the dedicated section).
+
+Finally, check that your firewall does not block traffic on TCP 6080 port from your web browser.
+
+### "Unexpected protocol mismatch." error
+
+This error mean that HTML5 client does not understand the server. It's most often a problem corresponding to a problem on _webvirtmgr-console_ script : Check it's log files in _/var/log/supervisor/webvirtmgr-console*.log_.
+
+In most case, proxy fail to get valid informations of the instance's console or fail to connect on it. It's could be due to an error in the configuration of the _graphics_ device of your instance (refer to the dedicated section).
+
+### Check your installation
+
+#### Check your instance's console configuration
+
+Check in the XML configuration of your instance that it's _graphics_ device look like :
+
+  <graphics type='spice' autoport='yes' address='0.0.0.0'>
+    <listen type='address' address='0.0.0.0'/>
+  </graphics>
+
+The listen address depend of your installation : 
+* If WebVirtMgr access to your virtualization host directly trough Libvirt TCP socket, your instances's consoles have to be listenning on the physical host IP address (or _0.0.0.0_) otherwise, proxy can't connect on it.
+* If your virtualization host is access trough SSH connection, a SSH tunnel will be used and your instances's console could be listening only on the loopback interface.
+* If your virtualization host is the same host that running WebVirtMgr, your instances's consoles could also be listening only on the loopback interface.
+
+#### Check _webvirtmgr-console_ is properly configured and running
+
+To known if _webvirtmgr-console_ is properly configured, check that this configuration variables is properly set :
+
+* **WS_HOST :** the listening IP address. Must be configured with the public IP address of your WebVirtMgr host
+* **WS_PORT :** the listening TCP port. By default, it's _6080_ TCP port. If you also use Nova noVNC service that using the same port, you have to change this port.
+* **WS_CERT :** the SSL certificate used for encrypted connection. This parameter is particularly important if your WebVirtMgr web interface is reachable trough HTTPS, that mean that console websocket connection will be encrypted. Check _Encrypted and Unencrypted connections_ section to verify that you are using a valid file.
+
+You also have to verify that WebVirtMgr is properly configure to connect on the websocket of _webvirtmgr-console_ script. Check in particular, the _WS_PUBLIC_HOST_ variable : It's variable must contain the hostname (or IP address) that clients web browser have to use to connect to the websocket. If you are using a reverse proxy, this variable must contain your reverse proxy hostname.
+
+To known if _webvirtmgr-console_ script is running and listening, run this command :
+
+    ~# netstat -lnp|grep 6080
+    tcp        0      0 0.0.0.0:6080            0.0.0.0:*               LISTEN      15141/python
+
+The server have to be running on _0.0.0.0_ (or the your public IP address) but not on localhost (unless if you are using a reverse proxy).

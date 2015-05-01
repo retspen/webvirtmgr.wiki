@@ -26,7 +26,7 @@ If a connection is successfully open to the console socket, _webvirtmgr-console_
 
 ### "connect timeout" error
 
-This error mean your web browser fail to connect to websocket proxy server. Firstly, verify that you have properly _webvirtmgr-console_ script (refer to the dedicated section).
+This error mean your web browser fail to connect to websocket proxy server. Firstly, verify that you have properly _webvirtmgr-console_ script (refer to the [dedicated section](#check-your-instances-console-configuration)).
 
 Finally, check that your firewall does not block traffic on TCP 6080 port from your web browser.
 

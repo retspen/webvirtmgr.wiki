@@ -3,7 +3,9 @@
 1. Create SSH private key and ssh config options (On system where WebVirtMgr is installed):
 
    `$ sudo su - nginx -s /bin/bash`
-
+    
+    `(nginx default user might be different than "nginx", "www-data" might be used : check nginx.conf)`
+ 
    `$ ssh-keygen`
 
    `Generating public/private rsa key pair.`

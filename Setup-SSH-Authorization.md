@@ -16,11 +16,13 @@
     
     `$ chmod 0600 ~/.ssh/config`
 
-2. Add webvirt user (on qemu-kvm/libvirt host server):
+2. Add webvirt user (on qemu-kvm/libvirt host server) and add it to the proper group :
 
    ` $ sudo adduser webvirtmgr`
 
     `$ sudo passwd webvirtmgr`
+
+    `$ sudo usermod -G libvirtd -a webvirtmgr`
 
 3. Back to webvirtmgr host and copy public key to qemu-kvm/libvirt host server:
 

@@ -11,11 +11,21 @@ or if haven't <code>curl</code>
 $ wget -O - http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 </pre>
 <h3>Configuring the firewall</h3>
-<h4>CentOS, Fedora, RedHat</h4>
+<h4>CentOS 6, Fedora 18, RedHat EL6</h4>
 <p>Open access to ports libvirt</p>
 <pre>
 $ sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 16509 -j ACCEPT
 </pre>
+<h4>CentOS 7, Fedora 19+, RedHat EL7 (and other distributions utilizing firewalld)</h4>
+<p>Open access to ports libvirt</p>
+<pre>
+$ sudo firewall-cmd --get-active-zones
+</pre>
+<p>The zone for the interface which connects the libvirt host and the webvirtmgr host is in the public zone by default, so the command is:</p>
+<pre>
+$ sudo firewall-cmd --zone=public --add-port 16509/tcp --permanent
+</pre>
+<p> Otherwise substitute --zone=public in the above for the correct zone.</p>
 <h4>Ubuntu</h4>
 <pre>
 $ sudo ufw allow 16509

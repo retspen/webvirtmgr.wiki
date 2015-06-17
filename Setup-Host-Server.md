@@ -17,7 +17,7 @@ $ wget -O - http://retspen.github.io/libvirt-bootstrap.sh | sudo sh
 $ sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 16509 -j ACCEPT
 </pre>
 <h4>CentOS 7, Fedora 19+, RedHat EL7 (and other distributions utilizing firewalld)</h4>
-<p>Open access to libvirt port</p>
+<p>Find your firewalld zones:</p>
 <pre>
 $ sudo firewall-cmd --get-active-zones
 </pre>

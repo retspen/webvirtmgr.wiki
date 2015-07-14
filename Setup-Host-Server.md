@@ -25,6 +25,9 @@ $ sudo firewall-cmd --get-active-zones
 <pre>
 $ sudo firewall-cmd --zone=public --add-port 16509/tcp --permanent
 </pre>
+<pre>
+$ sudo firewall-cmd --reload
+</pre>
 <p> Otherwise substitute --zone=public in the above for the correct zone.</p>
 <h4>Ubuntu</h4>
 <pre>

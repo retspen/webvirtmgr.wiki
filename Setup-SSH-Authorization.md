@@ -24,6 +24,10 @@
 
     `$ sudo usermod -G libvirtd -a webvirtmgr`
 
+on Debian the command looks like (groupname has no d appended)
+
+    `$ sudo usermod -G libvirt -a webvirtmgr`
+
 3. Back to webvirtmgr host and copy public key to qemu-kvm/libvirt host server:
 
     `$ sudo su - nginx -s /bin/bash`

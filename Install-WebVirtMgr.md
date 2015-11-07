@@ -278,6 +278,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/supervisor/conf.d</code>:
     user=www-data
 
 ### Restart supervisor daemon
+### Ubuntu, Debian
 
     $ sudo service supervisor stop
     $ sudo service supervisor start

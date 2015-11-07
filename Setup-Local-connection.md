@@ -9,6 +9,7 @@ Error after creating local connection in web-interface:
     Failed to connect socket to '/var/run/libvirt/libvirt-sock': Permission denied
 
 Or in `/var/log/supervisor/webvirtmgr.log` log file:
+
     libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock': Permission denied
 
 Both errors are caused by unsufficient permissions to access the libvirt Unix socket.

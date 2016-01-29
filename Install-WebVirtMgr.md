@@ -6,14 +6,14 @@ Run:
 
     $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
 
-### CentOS 6.2, RedHat 6.2 and above
+### CentOS/RHEL 6.x
 
 Run:
 
     $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
     $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
 
-### CentOS 7
+### CentOS 7.x
 
 Run:
 

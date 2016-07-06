@@ -190,7 +190,7 @@ Run:
 
     $ sudo chown -R nginx:nginx /var/www/webvirtmgr
 
-Add these lines to end of file <code>/etc/supervisord.conf</code>:
+Create file <code>/etc/supervisord.d/webvirtmgr.ini</code> with following content:
 
     [program:webvirtmgr]
     command=/usr/bin/python /var/www/webvirtmgr/manage.py run_gunicorn -c /var/www/webvirtmgr/conf/gunicorn.conf.py

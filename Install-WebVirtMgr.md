@@ -134,7 +134,7 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
         }
     }
 
-Open nginx.conf out of <code>/etc/nginx/nginx.conf</code> (in Ubuntu 14.04 LTS the configuration is in <code>/etc/nginx/sites-enabled/deafult</code>):
+Open nginx.conf out of <code>/etc/nginx/nginx.conf</code> (in Ubuntu 14.04 LTS the configuration is in <code>/etc/nginx/sites-enabled/default</code>):
 
     $ sudo vim /etc/nginx/nginx.conf
 

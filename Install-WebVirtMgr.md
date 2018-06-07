@@ -18,7 +18,7 @@ Run:
 Run:
 
     $ sudo yum -y install http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
-
+     if this doesn't work, use yum install epel-release
     $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
     $ sudo yum -y install gcc python-devel
     $ sudo pip install numpy

@@ -122,6 +122,10 @@ Add file <code>webvirtmgr.conf</code> in <code>/etc/nginx/conf.d</code>:
             expires max;
         }
 
+        location ~ .*\.(js|css)$ {
+               proxy_pass http://127.0.0.1:8000;
+        }
+
         location / {
             proxy_pass http://127.0.0.1:8000;
             proxy_set_header X-Real-IP $remote_addr;

@@ -1,29 +1,29 @@
 ### Dashboard
-![Dashboard](http://i58.tinypic.com/2nbx3ea.jpg)
+![Dashboard](https://github.com/retspen/retspen.github.io/raw/master/screenshots/dashboard.jpeg)
 
 ### Overview
-![Overview](http://i58.tinypic.com/ighpad.jpg)
+![Overview](https://github.com/retspen/retspen.github.io/raw/master/screenshots/overview.jpeg)
 
 ### Create Instance
-![Create Instance](http://i60.tinypic.com/3309w0o.jpg)
+![Create Instance](https://github.com/retspen/retspen.github.io/raw/master/screenshots/create_instance.jpeg)
 
 ### Instances
-![Create Instance](http://i58.tinypic.com/11jlu80.jpg)
+![Instance](https://github.com/retspen/retspen.github.io/raw/master/screenshots/instances.jpeg)
 
 ### Storages
-![Storage Pool](http://i61.tinypic.com/slppo0.jpg)
+![Storages](https://github.com/retspen/retspen.github.io/raw/master/screenshots/storages.jpeg)
 
 ### Storage Pool
-![Storage Pool](http://i58.tinypic.com/qqts7r.jpg)
+![Storage Pool](https://github.com/retspen/retspen.github.io/raw/master/screenshots/storage_pool.jpeg)
 
 ### Networks
-![Network Pool](http://i62.tinypic.com/2a8eo2c.jpg)
+![Networks](https://github.com/retspen/retspen.github.io/raw/master/screenshots/networks.jpeg)
 
 ### Network Pool
-![Network Pool](http://i57.tinypic.com/6zn2he.jpg)
+![Network Pool](https://github.com/retspen/retspen.github.io/raw/master/screenshots/network_pool.jpeg)
 
 ### Instance
-![Instance](http://i59.tinypic.com/4lhgtv.jpg)
+![Instance](https://github.com/retspen/retspen.github.io/raw/master/screenshots/instance.jpeg)
 
 ### Console
-![Console](http://i62.tinypic.com/25ko16u.jpg)
+![Console](https://github.com/retspen/retspen.github.io/raw/master/screenshots/console.jpeg)

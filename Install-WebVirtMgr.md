@@ -3,9 +3,10 @@
 ### Fedora 17
 
 Run:
-```bash
-    $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
+```text
+$ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
 ```
+
 ### CentOS/RHEL 6.x
 
 Run:

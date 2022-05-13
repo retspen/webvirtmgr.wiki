@@ -74,10 +74,10 @@ Then perform what you were told to do by `post_install` trigger. Do **skip** ste
 
 Run: 
     
-    $ git clone git://github.com/retspen/webvirtmgr.git
+    $ git clone https://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
     $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS, OpenSuse)
-    $ ./manage.py syncdb
+    $ ./manage.py syncdb ( on Ubuntu 20.04 possible also : sudo apt install imagemagick )
     $ ./manage.py collectstatic
 
     

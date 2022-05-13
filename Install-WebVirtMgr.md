@@ -24,7 +24,7 @@ Run:
     $ sudo yum -y install gcc python-devel
     $ sudo pip install numpy
 
-### Debian 7, Ubuntu 12.04 and until ( excluding )Ubuntu 20.04
+### Debian 7, Ubuntu 12.04 and until ( excluding ) Ubuntu 20.04
 
 Run:
 

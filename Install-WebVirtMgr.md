@@ -24,11 +24,18 @@ Run:
     $ sudo yum -y install gcc python-devel
     $ sudo pip install numpy
 
-### Debian 7, Ubuntu 12.04 and above
+### Debian 7, Ubuntu 12.04 and until ( excluding )Ubuntu 20.04
 
 Run:
 
     $ sudo apt-get install git python-pip python-libvirt python-libxml2 novnc supervisor nginx 
+
+
+### Ubuntu 20.04 and above
+
+Run:
+
+    $ sudo apt-get install git python3-pip python3-libvirt python-libxml2 novnc supervisor nginx 
 
 ### OpenSuse 13.1 and above
 

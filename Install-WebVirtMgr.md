@@ -77,8 +77,8 @@ Run:
     $ git clone https://github.com/retspen/webvirtmgr.git
     $ cd webvirtmgr
     $ sudo pip install -r requirements.txt # or python-pip (RedHat, Fedora, CentOS, OpenSuse)
-    $ ./manage.py syncdb ( on Ubuntu 20.04 possible also : sudo apt install imagemagick )
-    $ ./manage.py collectstatic
+    $ . manage.py syncdb ( on Ubuntu 20.04 possible also : sudo apt install imagemagick )
+    $ . manage.py collectstatic
 
     
 Enter the user information:

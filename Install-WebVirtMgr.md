@@ -2,6 +2,9 @@
 
 ### Fedora 17
 
+
+CAUTION: Do not installed on used servers, clean servers are recommended as the instance can break.
+
 Run:
 ```text
 $ sudo yum -y install git python-pip libvirt-python libxml2-python python-websockify supervisor nginx
